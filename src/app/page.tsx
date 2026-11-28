@@ -1,55 +1,40 @@
-"use client";
-import { useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
-import About from "@/components/About";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
-import Navbar from "@/components/Navbar";
-import Protfolio from "@/components/Protfolio";
-import Skils from "@/components/Skils";
-import Loading from "@/components/Loading";
-import ScrollToTop from "@/components/ScrollToTop";
+import BootScreen from "@/components/synth/BootScreen";
+import Navbar from "@/components/synth/Navbar";
+import Hero from "@/components/synth/Hero";
+import Ticker from "@/components/synth/Ticker";
+import About from "@/components/synth/About";
+import Abilities from "@/components/synth/Abilities";
+import StoryArcs from "@/components/synth/StoryArcs";
+// import OnAir from "@/components/synth/OnAir"; // YouTube TV section: turn back on when the channel is live
+import Episodes from "@/components/synth/Episodes";
+import Contact from "@/components/synth/Contact";
+import Footer from "@/components/synth/Footer";
+import { getAllPosts } from "@/lib/posts";
+import { works } from "@/data/profile";
 
-const Home = () => {
-  const [loading, setLoading] = useState(true);
-  const [showScrollToTop, setShowScrollToTop] = useState(true);
-
-
-  useEffect(() => {
-    // Simulate loading time
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 3000); // 3 seconds loading time
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  console.log({showScrollToTop});
-  
+export default function Home() {
+  const posts = getAllPosts().map(({ content: _content, ...meta }) => meta);
+  const latest = posts.filter((p) => !p.draft);
+  const onAir = [
+    ...latest.slice(0, 2).map((p) => ({ href: `/blog/${p.slug}`, label: p.title, kind: `EP.${String(p.number).padStart(2, "0")}` })),
+    ...(works[0] ? [{ href: "/#work", label: works[0].title, kind: "ARC" }] : []),
+  ];
 
   return (
     <>
-      <AnimatePresence mode="wait">
-        {loading ? (
-          <Loading key="loading" />
-        ) : (
-          <div key="content">
-            <Navbar setShowScrollToTop={setShowScrollToTop} />
-            <Hero />
-            <About />
-            <Protfolio />
-            <Skils />
-            <Contact />
-            <Footer />
-            {showScrollToTop && 
-            <ScrollToTop />
-            }
-          </div>
-        )}
-      </AnimatePresence>
+      <BootScreen />
+      <Navbar />
+      <main>
+        <Hero onAir={onAir} />
+        <Ticker />
+        <About episodeCount={latest.length} />
+        <Abilities />
+        <StoryArcs />
+        {/* <OnAir /> */}
+        <Episodes posts={latest.slice(0, 3)} />
+        <Contact />
+      </main>
+      <Footer />
     </>
   );
-};
-
-export default Home;
+}
