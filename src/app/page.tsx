@@ -1,40 +1,34 @@
-import BootScreen from "@/components/synth/BootScreen";
-import Navbar from "@/components/synth/Navbar";
-import Hero from "@/components/synth/Hero";
-import Ticker from "@/components/synth/Ticker";
-import About from "@/components/synth/About";
-import Abilities from "@/components/synth/Abilities";
-import StoryArcs from "@/components/synth/StoryArcs";
-// import OnAir from "@/components/synth/OnAir"; // YouTube TV section: turn back on when the channel is live
-import Episodes from "@/components/synth/Episodes";
-import Contact from "@/components/synth/Contact";
-import Footer from "@/components/synth/Footer";
+import Link from "next/link";
+import Nav from "@/components/site/Nav";
+import Story from "@/components/site/Story";
+import Work from "@/components/site/Work";
+import About from "@/components/site/About";
+import PostList from "@/components/site/PostList";
+import Contact from "@/components/site/Contact";
+import Footer from "@/components/site/Footer";
+import Arrow from "@/components/site/Arrow";
 import { getAllPosts } from "@/lib/posts";
-import { works } from "@/data/profile";
 
 export default function Home() {
-  const posts = getAllPosts().map(({ content: _content, ...meta }) => meta);
-  const latest = posts.filter((p) => !p.draft);
-  const onAir = [
-    ...latest.slice(0, 2).map((p) => ({ href: `/blog/${p.slug}`, label: p.title, kind: `EP.${String(p.number).padStart(2, "0")}` })),
-    ...(works[0] ? [{ href: "/#work", label: works[0].title, kind: "ARC" }] : []),
-  ];
-
+  const posts = getAllPosts().filter((p) => !p.draft).slice(0, 3);
   return (
     <>
-      <BootScreen />
-      <Navbar />
-      <main>
-        <Hero onAir={onAir} />
-        <Ticker />
-        <About episodeCount={latest.length} />
-        <Abilities />
-        <StoryArcs />
-        {/* <OnAir /> */}
-        <Episodes posts={latest.slice(0, 3)} />
-        <Contact />
+      <Nav />
+      <main id="main">
+        <Story />
+        <Work />
+        <About />
+        <section className="section" aria-labelledby="writing-h">
+          <div className="wrap">
+            <div className="head head--row">
+              <h2 id="writing-h">Build it, break it, write it down</h2>
+              <Link className="btn btn--text" href="/blog">See all writing <Arrow /></Link>
+            </div>
+            <PostList posts={posts} />
+          </div>
+        </section>
       </main>
-      <Footer />
+      <Footer><Contact /></Footer>
     </>
   );
 }

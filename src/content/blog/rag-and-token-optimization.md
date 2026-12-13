@@ -5,7 +5,7 @@ summary: When you actually need retrieval, how to make it find the right chunk, 
 tags: [AI, RAG, LLM engineering]
 ---
 
-Two things decide whether an AI feature survives contact with real users: **does it find the right information**, and **can you afford to run it**. This episode covers both. RAG is about the first, token optimization is about the second, and they meet in the middle.
+Two things decide whether an AI feature survives contact with real users: **does it find the right information**, and **can you afford to run it**. This post covers both. RAG is about the first, token optimization is about the second, and they meet in the middle.
 
 ## Step 0: do you even need RAG?
 

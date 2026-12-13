@@ -7,7 +7,7 @@ tags: [AI, Claude, Productivity]
 
 Most people use Claude like a smarter search box: open a chat, type a question, copy the answer, close the tab. Tomorrow they start from zero again.
 
-The people who get 10x more out of it aren't using a secret prompt. They've set up **context** once and built a few **habits**. That's what this episode is about.
+The people who get 10x more out of it aren't using a secret prompt. They've set up **context** once and built a few **habits**. That's what this post is about.
 
 ## 1. Stop re-explaining yourself
 

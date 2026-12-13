@@ -3,6 +3,7 @@ title: Welcome to Arjun FM
 date: 2026-11-26
 summary: Why I rebuilt my portfolio as a synthwave mixtape, and why this blog will be mostly about building with AI.
 tags: [AI, Building in public, Portfolio]
+draft: true
 ---
 
 Every developer portfolio says "I build things." I wanted mine to *feel* like something, so I rebuilt it as a synthwave mixtape: a sun setting over a neon grid, sections as tracks, and a blog as the B-side.

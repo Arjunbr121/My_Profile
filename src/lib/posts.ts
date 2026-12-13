@@ -47,7 +47,7 @@ function readPost(file: string): Omit<Post, "number"> {
 
 export function getAllPosts(): Post[] {
   if (!fs.existsSync(POSTS_DIR)) return [];
-  let n = 0; // episode counter: oldest published post = EP.01, drafts = EP.00
+  let n = 0; // post counter: oldest published post = 1, drafts = 0
   return fs
     .readdirSync(POSTS_DIR)
     .filter((f) => f.endsWith(".md"))

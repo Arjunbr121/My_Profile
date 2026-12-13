@@ -50,3 +50,7 @@ dist/
 # Debugging
 *.swp
 *.swo
+
+# Local AI design skill (reinstall with: npx skills install) and its working files
+.claude/skills/design-taste-frontend/
+.taste-skill/

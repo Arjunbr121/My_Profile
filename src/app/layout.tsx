@@ -1,33 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import NeonCursor from "@/components/synth/NeonCursor";
-import ScrollProgress from "@/components/synth/ScrollProgress";
-import TurboMode from "@/components/synth/TurboMode";
 import { profile } from "@/data/profile";
 
-// Fonts load from Google Fonts with a <link> tag (next/font/google trips a
-// Turbopack bug with the Unbounded font in Next 16).
-const FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Mr+Dafoe&family=Outfit:wght@300;400;500;600&family=Unbounded:wght@400;600;800&display=swap";
+// Fonts load from Google Fonts with a <link> tag (see "Known issues" in CLAUDE.md).
+const FONTS_URL = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap";
 
 // EDIT ME: once you have a custom domain, put it here
 const siteUrl = "https://my-profile-5qgg.vercel.app";
+const title = `${profile.name}: ${profile.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${profile.name} | ${profile.role}`, template: `%s | ${profile.name}` },
-  description: profile.tagline,
-  openGraph: {
-    title: `${profile.name} | ${profile.role}`,
-    description: profile.tagline,
-    url: siteUrl,
-    siteName: "Arjun FM",
-    type: "website",
-  },
-  twitter: { card: "summary_large_image", title: `${profile.name} | ${profile.role}`, description: profile.tagline },
+  title: { default: title, template: `%s | ${profile.name}` },
+  description: profile.description,
+  openGraph: { title, description: profile.description, url: siteUrl, siteName: profile.name, type: "website" },
+  twitter: { card: "summary_large_image", title, description: profile.description },
+  other: { "page-type": "service", "site-kind": "other" },
 };
 
-export const viewport: Viewport = { themeColor: "#120626" };
+export const viewport: Viewport = { themeColor: "#f5f1e7", viewportFit: "cover" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -37,13 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={FONTS_URL} />
       </head>
-      <body className="font-body">
-        <ScrollProgress />
-        <NeonCursor />
-        <TurboMode />
-        <div className="scanlines" aria-hidden="true" />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

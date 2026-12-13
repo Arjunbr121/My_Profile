@@ -7,7 +7,7 @@ export type PostMeta = {
   tags: string[];
   draft: boolean;
   readingMinutes: number;
-  number: number; // episode number, oldest post = 1
+  number: number; // oldest published post = 1
 };
 
 export type Post = PostMeta & { content: string };

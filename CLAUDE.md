@@ -1,35 +1,38 @@
-# Arjun FM — portfolio (project notes for Claude)
+# Arjun BR: portfolio (project notes for Claude)
 
-Arjun BR's personal portfolio, rebuilt as a synthwave "mixtape" site.
-Owner is new to vibe coding: explain steps simply and say exactly what to run.
+Arjun BR's personal portfolio. Goal: a better job, so recruiters must quickly see who he is.
+The site is about the person first, projects second. Every section should help someone get to know him.
+Owner is new to vibe coding: explain steps simply and say exactly what to run (PowerShell).
 
 ## Stack
-- Next.js 16 (App Router, Turbopack dev server), React 19, TypeScript
-- Tailwind CSS 3 (config in `tailwind.config.ts`, global styles + neon utilities in `src/app/globals.css`)
-- Framer Motion for animation, react-icons
-- Blog: Markdown files in `src/content/blog/*.md`, parsed by `src/lib/posts.ts`, rendered with react-markdown + remark-gfm
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- Look: plain CSS in `src/app/globals.css`. Tailwind 3 only supplies the reset and spare utilities.
+- three.js for the 3D character, loaded after the page so the words appear first
+- Blog: Markdown in `src/content/blog/*.md`, read by `src/lib/posts.ts`. `draft: true` hides a post online.
 
 ## Where things live
-- `src/data/profile.ts` — ALL personal content: story, roles, skills, works (projects/tools/fun), links. Lines marked `EDIT ME` are placeholders.
-- `src/app/page.tsx` — home page (Hero, Ticker, About, Capabilities, Work, Skills, Blog preview, Contact)
-- `src/app/work/page.tsx` — all work, filterable by kind
-- `src/app/blog/page.tsx`, `src/app/blog/[slug]/page.tsx` — blog
-- `src/components/synth/*` — the new synthwave components (current site)
-- `src/components/*.tsx` (About, Hero, Protfolio, Skils, ...) — OLD green-terminal components, no longer used. Safe to delete once the new site is confirmed working.
-- `src/components/synth/Avatar.tsx` — original SVG character used instead of a photo (owner doesn't want to show his face)
+- `src/data/profile.ts`: ALL the words, facts, projects and links. `EDIT ME` marks what only Arjun knows.
+- `src/components/site/arjun3d.ts`: the 3D character and his four scenes. Looks are in `LOOK` at the top.
+- `src/components/site/Story.tsx`: hello + three chapters that move the 3D scene as you scroll
+- `src/components/site/*`: the rest of the current site (Work, About, PostList, Contact, Nav, Footer)
+- `src/assets/work`: app screenshots. `src/assets/art`: drawings, and two still pictures of the 3D character
+  (`arjun-hello.webp`, `arjun-wave.webp`). If his look changes, remake both: in dev, `window.arjun.still()` returns a PNG.
+- `scripts/draw.mjs`: makes the ink drawings (`node scripts/draw.mjs`). Don't edit those SVG files by hand.
+- `src/components/*.tsx` (not in `site/`): old green-terminal components, unused.
 
-## Design system
-Colours: night #120626, magenta #FF3CAC, amber #FFB43A, cyan #3DF5FF, violet #9D4EDD, lilac #E9DDFF.
-Fonts: Unbounded (display), Outfit (body), Mr Dafoe (script, "Arjun FM" sign only).
-Theme: site = a synthwave mixtape; sections are "tracks". Keep the hero as the one bold moment.
+## Design rules
+- Warm paper, black ink, clay/sage/sky shapes, hand-drawn lines. Arjun approved this: keep it.
+- Fonts: Newsreader (headings), Hanken Grotesk (text).
+- The character: fair skin, messy black hair, headphones, hoodie. Never a real photo of his face.
+- The tangled thread is the site's one idea: untangling a problem until it becomes an app.
+- Plain first-person words. Never invent facts, customers, numbers or history about him.
 
-## Known issues / history
-- `next/font/google` with Unbounded crashes Turbopack in Next 16
-  ("next/font/google queries have exactly one entry"). Fonts are therefore loaded with a
-  Google Fonts `<link>` in `src/app/layout.tsx` and mapped to CSS vars in `globals.css`.
-  Do NOT switch back to next/font/google. If the old error still shows, stop the dev server,
-  delete the `.next` folder, and run `npm run dev` again.
-- Contact form posts to Getform (`https://getform.io/f/amddklrb`).
+## Known issues
+- `next/font/google` crashes Turbopack in Next 16. Fonts load with a `<link>` in `src/app/layout.tsx`. Keep it that way.
+- The contact form sends to a live Getform inbox (`https://getform.io/f/amddklrb`). Don't submit it when testing.
+- `/work` redirects to the projects part of the home page.
 
-## First task when opened in VS Code
-Run `npm run dev`, open http://localhost:3000, fix any errors, then check /work and /blog.
+## Skills
+- `portfolio-update`: use it to add a project or blog post, or to change personal details.
+- `design-taste-frontend` (Taste Skill): the design is approved, so use it only when Arjun asks for a redesign.
+  Its automatic finish checker was switched off at his request. Don't run or re-arm `gate.mjs` unless he asks.
